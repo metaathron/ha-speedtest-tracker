@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any, Callable
+from typing import TYPE_CHECKING, Any, Callable
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorEntityDescription
 from homeassistant.config_entries import ConfigEntry
@@ -17,10 +17,12 @@ from .const import (
     ATTR_WEBHOOK_URL,
     CONF_RESULT_TIMEZONE,
     DEFAULT_RESULT_TIMEZONE,
-    DOMAIN,
     RESULT_TIMEZONE_LOCAL,
 )
 from .entity import SpeedtestTrackerCoordinatorEntity
+
+if TYPE_CHECKING:
+    from . import SpeedtestTrackerConfigEntry
 
 
 def _dig(data: dict[str, Any], *keys: str) -> Any:
@@ -293,9 +295,10 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
 )
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
-    data = hass.data[DOMAIN][entry.entry_id]
-    coordinator = data["coordinator"]
+async def async_setup_entry(
+    hass: HomeAssistant, entry: "SpeedtestTrackerConfigEntry", async_add_entities: AddEntitiesCallback
+) -> None:
+    coordinator = entry.runtime_data
     entities: list[SensorEntity] = [
         SpeedtestTrackerSensor(coordinator, entry, description)
         for description in (*CURRENT_SENSORS, *STAT_SENSORS)

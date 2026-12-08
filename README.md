@@ -9,6 +9,18 @@ https://docs.speedtest-tracker.dev
 
 ---
 
+## Languages
+
+The integration's UI is available in:
+
+- English (`en`)
+- Czech (`cs`)
+- German (`de`) — thanks to [@NHollmann](https://github.com/NHollmann) for contributing the translation!
+
+Home Assistant picks the matching language automatically based on its own UI language, falling back to English.
+
+---
+
 ## Installation
 
 ### Installation via HACS

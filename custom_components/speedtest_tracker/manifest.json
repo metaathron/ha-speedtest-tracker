@@ -1,12 +1,17 @@
 {
   "domain": "speedtest_tracker",
   "name": "Speedtest Tracker",
-  "codeowners": ["@metaathron"],
+  "codeowners": [
+    "@metaathron"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/metaathron/ha-speedtest-tracker",
   "iot_class": "local_polling",
+  "integration_type": "hub",
   "issue_tracker": "https://github.com/metaathron/ha-speedtest-tracker/issues",
-  "loggers": ["custom_components.speedtest_tracker"],
+  "loggers": [
+    "custom_components.speedtest_tracker"
+  ],
   "requirements": [],
-  "version": "1.2.1"
+  "version": "1.3.0"
 }

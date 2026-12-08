@@ -1,26 +1,27 @@
 """Speedtest Tracker integration."""
 from __future__ import annotations
 
+from typing import TypeAlias
+
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.dispatcher import async_dispatcher_send
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.components import webhook
-from homeassistant.helpers.network import get_url
 
 from .const import CONF_WEBHOOK_ID, DOMAIN, PLATFORMS
 from .coordinator import SpeedtestTrackerCoordinator
 
 SIGNAL_WEBHOOK_REFRESH = f"{DOMAIN}_webhook_refresh"
 
+SpeedtestTrackerConfigEntry: TypeAlias = ConfigEntry[SpeedtestTrackerCoordinator]
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+
+async def async_setup_entry(hass: HomeAssistant, entry: SpeedtestTrackerConfigEntry) -> bool:
     """Set up Speedtest Tracker from a config entry."""
     coordinator = SpeedtestTrackerCoordinator(hass, entry)
     await coordinator.async_config_entry_first_refresh()
 
-    hass.data.setdefault(DOMAIN, {})[entry.entry_id] = {"coordinator": coordinator}
+    entry.runtime_data = coordinator
 
     webhook_id = entry.data[CONF_WEBHOOK_ID]
 
@@ -42,17 +43,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     return True
 
 
-async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+async def async_unload_entry(hass: HomeAssistant, entry: SpeedtestTrackerConfigEntry) -> bool:
     """Unload a config entry."""
     webhook_id = entry.data[CONF_WEBHOOK_ID]
     webhook.async_unregister(hass, webhook_id)
 
-    unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
-    if unload_ok:
-        hass.data[DOMAIN].pop(entry.entry_id, None)
-    return unload_ok
+    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
 
 
-async def async_reload_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
+async def async_reload_entry(hass: HomeAssistant, entry: SpeedtestTrackerConfigEntry) -> None:
     """Reload config entry."""
     await hass.config_entries.async_reload(entry.entry_id)

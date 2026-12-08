@@ -1,17 +1,23 @@
 """Button platform for Speedtest Tracker."""
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from homeassistant.components.button import ButtonEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import DOMAIN
 from .entity import SpeedtestTrackerCoordinatorEntity
 
+if TYPE_CHECKING:
+    from . import SpeedtestTrackerConfigEntry
 
-async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
-    coordinator = hass.data[DOMAIN][entry.entry_id]["coordinator"]
+
+async def async_setup_entry(
+    hass: HomeAssistant, entry: "SpeedtestTrackerConfigEntry", async_add_entities: AddEntitiesCallback
+) -> None:
+    coordinator = entry.runtime_data
     async_add_entities([SpeedtestTrackerRunButton(coordinator, entry)])
 
 

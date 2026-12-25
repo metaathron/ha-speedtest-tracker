@@ -1,10 +1,15 @@
 """Binary sensor platform for Speedtest Tracker."""
+
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Callable
+from typing import TYPE_CHECKING, Any
 
-from homeassistant.components.binary_sensor import BinarySensorEntity, BinarySensorEntityDescription
+from homeassistant.components.binary_sensor import (
+    BinarySensorEntity,
+    BinarySensorEntityDescription,
+)
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -47,18 +52,29 @@ DESCRIPTIONS = (
 
 
 async def async_setup_entry(
-    hass: HomeAssistant, entry: "SpeedtestTrackerConfigEntry", async_add_entities: AddEntitiesCallback
+    hass: HomeAssistant,
+    entry: SpeedtestTrackerConfigEntry,
+    async_add_entities: AddEntitiesCallback,
 ) -> None:
     coordinator = entry.runtime_data
-    async_add_entities([SpeedtestTrackerBinarySensor(coordinator, entry, d) for d in DESCRIPTIONS])
+    async_add_entities(
+        [SpeedtestTrackerBinarySensor(coordinator, entry, d) for d in DESCRIPTIONS]
+    )
 
 
-class SpeedtestTrackerBinarySensor(SpeedtestTrackerCoordinatorEntity, BinarySensorEntity):
+class SpeedtestTrackerBinarySensor(
+    SpeedtestTrackerCoordinatorEntity, BinarySensorEntity
+):
     """Representation of a Speedtest Tracker binary sensor."""
 
     entity_description: SpeedtestTrackerBinarySensorDescription
 
-    def __init__(self, coordinator, entry: ConfigEntry, description: SpeedtestTrackerBinarySensorDescription) -> None:
+    def __init__(
+        self,
+        coordinator,
+        entry: ConfigEntry,
+        description: SpeedtestTrackerBinarySensorDescription,
+    ) -> None:
         super().__init__(coordinator, entry)
         self.entity_description = description
         self._attr_unique_id = f"{entry.entry_id}_{description.key}"

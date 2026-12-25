@@ -1,4 +1,5 @@
 """Constants for Speedtest Tracker."""
+
 from __future__ import annotations
 
 DOMAIN = "speedtest_tracker"

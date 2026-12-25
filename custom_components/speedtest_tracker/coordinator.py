@@ -1,8 +1,9 @@
 """Data coordinator for Speedtest Tracker."""
+
 from __future__ import annotations
 
-import logging
 from datetime import timedelta
+import logging
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
@@ -43,7 +44,9 @@ class SpeedtestTrackerCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             bool(options.get(CONF_VERIFY_SSL, entry.data.get(CONF_VERIFY_SSL))),
         )
         update_interval = timedelta(
-            seconds=int(options.get(CONF_SCAN_INTERVAL, entry.data.get(CONF_SCAN_INTERVAL)))
+            seconds=int(
+                options.get(CONF_SCAN_INTERVAL, entry.data.get(CONF_SCAN_INTERVAL))
+            )
         )
         self._retry_unsub = None
         self._post_run_unsub = None

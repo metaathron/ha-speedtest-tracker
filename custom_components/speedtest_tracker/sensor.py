@@ -1,11 +1,17 @@
 """Sensor platform for Speedtest Tracker."""
+
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
-from typing import TYPE_CHECKING, Any, Callable
+from typing import TYPE_CHECKING, Any
 
-from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorEntityDescription
+from homeassistant.components.sensor import (
+    SensorDeviceClass,
+    SensorEntity,
+    SensorEntityDescription,
+)
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import PERCENTAGE, UnitOfDataRate, UnitOfTime
 from homeassistant.core import HomeAssistant
@@ -49,9 +55,11 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         object_id="speedtest_tracker_download",
         icon="mdi:download-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
-        value_fn=lambda data: round((_dig(data, "latest", "download_bits") or 0) / 1_000_000, 2)
-        if _dig(data, "latest", "download_bits") is not None
-        else None,
+        value_fn=lambda data: (
+            round((_dig(data, "latest", "download_bits") or 0) / 1_000_000, 2)
+            if _dig(data, "latest", "download_bits") is not None
+            else None
+        ),
         attr_fn=lambda data, entry: {
             ATTR_BYTES_PER_SECOND: _dig(data, "latest", "download"),
         },
@@ -61,9 +69,11 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         object_id="speedtest_tracker_upload",
         icon="mdi:upload-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
-        value_fn=lambda data: round((_dig(data, "latest", "upload_bits") or 0) / 1_000_000, 2)
-        if _dig(data, "latest", "upload_bits") is not None
-        else None,
+        value_fn=lambda data: (
+            round((_dig(data, "latest", "upload_bits") or 0) / 1_000_000, 2)
+            if _dig(data, "latest", "upload_bits") is not None
+            else None
+        ),
         attr_fn=lambda data, entry: {
             ATTR_BYTES_PER_SECOND: _dig(data, "latest", "upload"),
         },
@@ -94,28 +104,36 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         object_id="speedtest_tracker_download_latency_low",
         icon="mdi:download",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
-        value_fn=lambda data: _dig(data, "latest", "data", "download", "latency", "low"),
+        value_fn=lambda data: _dig(
+            data, "latest", "data", "download", "latency", "low"
+        ),
     ),
     SpeedtestTrackerSensorDescription(
         key="download_latency_iqm",
         object_id="speedtest_tracker_download_latency_iqm",
         icon="mdi:download",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
-        value_fn=lambda data: _dig(data, "latest", "data", "download", "latency", "iqm"),
+        value_fn=lambda data: _dig(
+            data, "latest", "data", "download", "latency", "iqm"
+        ),
     ),
     SpeedtestTrackerSensorDescription(
         key="download_latency_high",
         object_id="speedtest_tracker_download_latency_high",
         icon="mdi:download",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
-        value_fn=lambda data: _dig(data, "latest", "data", "download", "latency", "high"),
+        value_fn=lambda data: _dig(
+            data, "latest", "data", "download", "latency", "high"
+        ),
     ),
     SpeedtestTrackerSensorDescription(
         key="download_jitter",
         object_id="speedtest_tracker_download_jitter",
         icon="mdi:download",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
-        value_fn=lambda data: _dig(data, "latest", "data", "download", "latency", "jitter"),
+        value_fn=lambda data: _dig(
+            data, "latest", "data", "download", "latency", "jitter"
+        ),
     ),
     SpeedtestTrackerSensorDescription(
         key="upload_latency_low",
@@ -143,7 +161,9 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         object_id="speedtest_tracker_upload_jitter",
         icon="mdi:upload",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
-        value_fn=lambda data: _dig(data, "latest", "data", "upload", "latency", "jitter"),
+        value_fn=lambda data: _dig(
+            data, "latest", "data", "upload", "latency", "jitter"
+        ),
     ),
     SpeedtestTrackerSensorDescription(
         key="download_elapsed",
@@ -230,9 +250,11 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         object_id="speedtest_tracker_statistics_download_avg",
         icon="mdi:download-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
-        value_fn=lambda data: round((_dig(data, "stats", "download", "avg_bits") or 0) / 1_000_000, 2)
-        if _dig(data, "stats", "download", "avg_bits") is not None
-        else None,
+        value_fn=lambda data: (
+            round((_dig(data, "stats", "download", "avg_bits") or 0) / 1_000_000, 2)
+            if _dig(data, "stats", "download", "avg_bits") is not None
+            else None
+        ),
         stats_device=True,
     ),
     SpeedtestTrackerSensorDescription(
@@ -240,9 +262,11 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         object_id="speedtest_tracker_statistics_download_min",
         icon="mdi:download-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
-        value_fn=lambda data: round((_dig(data, "stats", "download", "min_bits") or 0) / 1_000_000, 2)
-        if _dig(data, "stats", "download", "min_bits") is not None
-        else None,
+        value_fn=lambda data: (
+            round((_dig(data, "stats", "download", "min_bits") or 0) / 1_000_000, 2)
+            if _dig(data, "stats", "download", "min_bits") is not None
+            else None
+        ),
         stats_device=True,
     ),
     SpeedtestTrackerSensorDescription(
@@ -250,9 +274,11 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         object_id="speedtest_tracker_statistics_download_max",
         icon="mdi:download-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
-        value_fn=lambda data: round((_dig(data, "stats", "download", "max_bits") or 0) / 1_000_000, 2)
-        if _dig(data, "stats", "download", "max_bits") is not None
-        else None,
+        value_fn=lambda data: (
+            round((_dig(data, "stats", "download", "max_bits") or 0) / 1_000_000, 2)
+            if _dig(data, "stats", "download", "max_bits") is not None
+            else None
+        ),
         stats_device=True,
     ),
     SpeedtestTrackerSensorDescription(
@@ -260,9 +286,11 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         object_id="speedtest_tracker_statistics_upload_avg",
         icon="mdi:upload-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
-        value_fn=lambda data: round((_dig(data, "stats", "upload", "avg_bits") or 0) / 1_000_000, 2)
-        if _dig(data, "stats", "upload", "avg_bits") is not None
-        else None,
+        value_fn=lambda data: (
+            round((_dig(data, "stats", "upload", "avg_bits") or 0) / 1_000_000, 2)
+            if _dig(data, "stats", "upload", "avg_bits") is not None
+            else None
+        ),
         stats_device=True,
     ),
     SpeedtestTrackerSensorDescription(
@@ -270,9 +298,11 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         object_id="speedtest_tracker_statistics_upload_min",
         icon="mdi:upload-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
-        value_fn=lambda data: round((_dig(data, "stats", "upload", "min_bits") or 0) / 1_000_000, 2)
-        if _dig(data, "stats", "upload", "min_bits") is not None
-        else None,
+        value_fn=lambda data: (
+            round((_dig(data, "stats", "upload", "min_bits") or 0) / 1_000_000, 2)
+            if _dig(data, "stats", "upload", "min_bits") is not None
+            else None
+        ),
         stats_device=True,
     ),
     SpeedtestTrackerSensorDescription(
@@ -280,9 +310,11 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         object_id="speedtest_tracker_statistics_upload_max",
         icon="mdi:upload-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
-        value_fn=lambda data: round((_dig(data, "stats", "upload", "max_bits") or 0) / 1_000_000, 2)
-        if _dig(data, "stats", "upload", "max_bits") is not None
-        else None,
+        value_fn=lambda data: (
+            round((_dig(data, "stats", "upload", "max_bits") or 0) / 1_000_000, 2)
+            if _dig(data, "stats", "upload", "max_bits") is not None
+            else None
+        ),
         stats_device=True,
     ),
     SpeedtestTrackerSensorDescription(
@@ -296,7 +328,9 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
 
 
 async def async_setup_entry(
-    hass: HomeAssistant, entry: "SpeedtestTrackerConfigEntry", async_add_entities: AddEntitiesCallback
+    hass: HomeAssistant,
+    entry: SpeedtestTrackerConfigEntry,
+    async_add_entities: AddEntitiesCallback,
 ) -> None:
     coordinator = entry.runtime_data
     entities: list[SensorEntity] = [
@@ -311,7 +345,12 @@ class SpeedtestTrackerSensor(SpeedtestTrackerCoordinatorEntity, SensorEntity):
 
     entity_description: SpeedtestTrackerSensorDescription
 
-    def __init__(self, coordinator, entry: ConfigEntry, description: SpeedtestTrackerSensorDescription) -> None:
+    def __init__(
+        self,
+        coordinator,
+        entry: ConfigEntry,
+        description: SpeedtestTrackerSensorDescription,
+    ) -> None:
         super().__init__(coordinator, entry, description.stats_device)
         self.entity_description = description
         self._attr_unique_id = f"{entry.entry_id}_{description.key}"
@@ -330,7 +369,8 @@ class SpeedtestTrackerSensor(SpeedtestTrackerCoordinatorEntity, SensorEntity):
             except ValueError:
                 return None
             tz_name = self._entry.options.get(
-                CONF_RESULT_TIMEZONE, self._entry.data.get(CONF_RESULT_TIMEZONE, DEFAULT_RESULT_TIMEZONE)
+                CONF_RESULT_TIMEZONE,
+                self._entry.data.get(CONF_RESULT_TIMEZONE, DEFAULT_RESULT_TIMEZONE),
             )
             if tz_name == RESULT_TIMEZONE_LOCAL:
                 tz_name = self.hass.config.time_zone
@@ -341,7 +381,10 @@ class SpeedtestTrackerSensor(SpeedtestTrackerCoordinatorEntity, SensorEntity):
     @property
     def extra_state_attributes(self):
         if self.entity_description.key == "status":
-            attrs = self.entity_description.attr_fn(self.coordinator.data, self._entry) or {}
+            attrs = (
+                self.entity_description.attr_fn(self.coordinator.data, self._entry)
+                or {}
+            )
             attrs["webhook_id"] = self._entry.data.get("webhook_id")
             return attrs
         if self.entity_description.attr_fn is None:

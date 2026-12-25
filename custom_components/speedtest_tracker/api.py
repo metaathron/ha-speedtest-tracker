@@ -1,4 +1,5 @@
 """API client for Speedtest Tracker."""
+
 from __future__ import annotations
 
 from typing import Any

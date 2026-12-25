@@ -1,10 +1,10 @@
 """Tests for setting up and unloading a Speedtest Tracker config entry."""
+
 from __future__ import annotations
 
-import pytest
-
-from homeassistant.core import HomeAssistant
 from homeassistant.config_entries import ConfigEntryState
+from homeassistant.core import HomeAssistant
+import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.speedtest_tracker.const import (
@@ -57,9 +57,7 @@ def _mock_api(aioclient_mock) -> None:
 
 async def test_setup_and_unload_entry(hass: HomeAssistant, aioclient_mock) -> None:
     _mock_api(aioclient_mock)
-    entry = MockConfigEntry(
-        domain=DOMAIN, unique_id=BASE_URL, data=ENTRY_DATA
-    )
+    entry = MockConfigEntry(domain=DOMAIN, unique_id=BASE_URL, data=ENTRY_DATA)
     entry.add_to_hass(hass)
 
     assert await hass.config_entries.async_setup(entry.entry_id)
@@ -79,9 +77,7 @@ async def test_webhook_triggers_refresh(
     hass: HomeAssistant, hass_client_no_auth, aioclient_mock
 ) -> None:
     _mock_api(aioclient_mock)
-    entry = MockConfigEntry(
-        domain=DOMAIN, unique_id=BASE_URL, data=ENTRY_DATA
-    )
+    entry = MockConfigEntry(domain=DOMAIN, unique_id=BASE_URL, data=ENTRY_DATA)
     entry.add_to_hass(hass)
 
     assert await hass.config_entries.async_setup(entry.entry_id)

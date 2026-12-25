@@ -1,11 +1,11 @@
 """Config flow for Speedtest Tracker."""
+
 from __future__ import annotations
 
 import secrets
 from typing import Any
 from zoneinfo import available_timezones
 
-import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.components import webhook
 from homeassistant.core import callback
@@ -18,8 +18,8 @@ from homeassistant.helpers.selector import (
     SelectSelectorMode,
     TextSelector,
 )
-from homeassistant.helpers.update_coordinator import UpdateFailed
 from homeassistant.util import dt as dt_util
+import voluptuous as vol
 
 from .api import (
     SpeedtestTrackerApiClient,
@@ -71,7 +71,9 @@ async def _validate_input(hass, data: dict[str, Any]) -> dict[str, Any]:
     latest = await client.get_latest_result()
     stats = await client.get_stats()
     if latest.get("message") != "ok" or stats.get("message") != "ok":
-        raise SpeedtestTrackerApiClientInvalidResponseError("API response did not return message=ok")
+        raise SpeedtestTrackerApiClientInvalidResponseError(
+            "API response did not return message=ok"
+        )
     return {"title": "Speedtest Tracker"}
 
 
@@ -124,14 +126,16 @@ class SpeedtestTrackerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             {
                 vol.Required(CONF_BASE_URL): TextSelector(),
                 vol.Required(CONF_BEARER_TOKEN): TextSelector(),
-                vol.Required(CONF_SCAN_INTERVAL, default=DEFAULT_SCAN_INTERVAL): NumberSelector(
-                    NumberSelectorConfig(min=10, max=86400, mode="box")
-                ),
+                vol.Required(
+                    CONF_SCAN_INTERVAL, default=DEFAULT_SCAN_INTERVAL
+                ): NumberSelector(NumberSelectorConfig(min=10, max=86400, mode="box")),
                 vol.Required(CONF_TIMEOUT, default=DEFAULT_TIMEOUT): NumberSelector(
                     NumberSelectorConfig(min=5, max=300, mode="box")
                 ),
                 vol.Required(CONF_VERIFY_SSL, default=True): BooleanSelector(),
-                vol.Required(CONF_WEBHOOK_ID, default=self._webhook_id_default): TextSelector(),
+                vol.Required(
+                    CONF_WEBHOOK_ID, default=self._webhook_id_default
+                ): TextSelector(),
             }
         )
         return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
@@ -144,7 +148,9 @@ class SpeedtestTrackerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         # one (it has always been auto-generated on setup), so this only kicks in
         # as a last-resort fallback.
         if self._webhook_id_default is None:
-            self._webhook_id_default = entry.data.get(CONF_WEBHOOK_ID) or _generate_webhook_id()
+            self._webhook_id_default = (
+                entry.data.get(CONF_WEBHOOK_ID) or _generate_webhook_id()
+            )
 
         if user_input is not None:
             merged = {
@@ -189,20 +195,32 @@ class SpeedtestTrackerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         schema = vol.Schema(
             {
-                vol.Required(CONF_BASE_URL, default=entry.data[CONF_BASE_URL]): TextSelector(),
-                vol.Required(CONF_BEARER_TOKEN, default=entry.data[CONF_BEARER_TOKEN]): TextSelector(),
+                vol.Required(
+                    CONF_BASE_URL, default=entry.data[CONF_BASE_URL]
+                ): TextSelector(),
+                vol.Required(
+                    CONF_BEARER_TOKEN, default=entry.data[CONF_BEARER_TOKEN]
+                ): TextSelector(),
                 vol.Required(
                     CONF_TIMEOUT,
-                    default=entry.options.get(CONF_TIMEOUT, entry.data.get(CONF_TIMEOUT, DEFAULT_TIMEOUT)),
+                    default=entry.options.get(
+                        CONF_TIMEOUT, entry.data.get(CONF_TIMEOUT, DEFAULT_TIMEOUT)
+                    ),
                 ): NumberSelector(NumberSelectorConfig(min=5, max=300, mode="box")),
                 vol.Required(
                     CONF_VERIFY_SSL,
-                    default=entry.options.get(CONF_VERIFY_SSL, entry.data.get(CONF_VERIFY_SSL, True)),
+                    default=entry.options.get(
+                        CONF_VERIFY_SSL, entry.data.get(CONF_VERIFY_SSL, True)
+                    ),
                 ): BooleanSelector(),
-                vol.Required(CONF_WEBHOOK_ID, default=self._webhook_id_default): TextSelector(),
+                vol.Required(
+                    CONF_WEBHOOK_ID, default=self._webhook_id_default
+                ): TextSelector(),
             }
         )
-        return self.async_show_form(step_id="reconfigure", data_schema=schema, errors=errors)
+        return self.async_show_form(
+            step_id="reconfigure", data_schema=schema, errors=errors
+        )
 
     @staticmethod
     @callback
@@ -228,7 +246,8 @@ class SpeedtestTrackerOptionsFlow(config_entries.OptionsFlowWithReload):
     async def async_step_init(self, user_input: dict[str, Any] | None = None):
         entry = self.config_entry
         current_timezone = entry.options.get(
-            CONF_RESULT_TIMEZONE, entry.data.get(CONF_RESULT_TIMEZONE, DEFAULT_RESULT_TIMEZONE)
+            CONF_RESULT_TIMEZONE,
+            entry.data.get(CONF_RESULT_TIMEZONE, DEFAULT_RESULT_TIMEZONE),
         )
 
         if user_input is not None:
@@ -241,12 +260,18 @@ class SpeedtestTrackerOptionsFlow(config_entries.OptionsFlowWithReload):
             if mode == "utc":
                 return self.async_create_entry(
                     title="",
-                    data={**self._pending_options, CONF_RESULT_TIMEZONE: RESULT_TIMEZONE_UTC},
+                    data={
+                        **self._pending_options,
+                        CONF_RESULT_TIMEZONE: RESULT_TIMEZONE_UTC,
+                    },
                 )
             if mode == "local":
                 return self.async_create_entry(
                     title="",
-                    data={**self._pending_options, CONF_RESULT_TIMEZONE: RESULT_TIMEZONE_LOCAL},
+                    data={
+                        **self._pending_options,
+                        CONF_RESULT_TIMEZONE: RESULT_TIMEZONE_LOCAL,
+                    },
                 )
             return await self.async_step_custom_timezone()
 
@@ -261,14 +286,19 @@ class SpeedtestTrackerOptionsFlow(config_entries.OptionsFlowWithReload):
                 ): NumberSelector(NumberSelectorConfig(min=10, max=86400, mode="box")),
                 vol.Required(
                     CONF_TIMEOUT,
-                    default=entry.options.get(CONF_TIMEOUT, entry.data.get(CONF_TIMEOUT, DEFAULT_TIMEOUT)),
+                    default=entry.options.get(
+                        CONF_TIMEOUT, entry.data.get(CONF_TIMEOUT, DEFAULT_TIMEOUT)
+                    ),
                 ): NumberSelector(NumberSelectorConfig(min=5, max=300, mode="box")),
                 vol.Required(
                     CONF_VERIFY_SSL,
-                    default=entry.options.get(CONF_VERIFY_SSL, entry.data.get(CONF_VERIFY_SSL, True)),
+                    default=entry.options.get(
+                        CONF_VERIFY_SSL, entry.data.get(CONF_VERIFY_SSL, True)
+                    ),
                 ): BooleanSelector(),
                 vol.Required(
-                    CONF_RESULT_TIMEZONE, default=_current_timezone_mode(current_timezone)
+                    CONF_RESULT_TIMEZONE,
+                    default=_current_timezone_mode(current_timezone),
                 ): SelectSelector(
                     SelectSelectorConfig(
                         options=_TIMEZONE_MODES,
@@ -280,13 +310,20 @@ class SpeedtestTrackerOptionsFlow(config_entries.OptionsFlowWithReload):
         )
         return self.async_show_form(step_id="init", data_schema=schema)
 
-    async def async_step_custom_timezone(self, user_input: dict[str, Any] | None = None):
+    async def async_step_custom_timezone(
+        self, user_input: dict[str, Any] | None = None
+    ):
         errors: dict[str, str] = {}
         entry = self.config_entry
         current_timezone = entry.options.get(
-            CONF_RESULT_TIMEZONE, entry.data.get(CONF_RESULT_TIMEZONE, DEFAULT_RESULT_TIMEZONE)
+            CONF_RESULT_TIMEZONE,
+            entry.data.get(CONF_RESULT_TIMEZONE, DEFAULT_RESULT_TIMEZONE),
         )
-        default_value = current_timezone if _current_timezone_mode(current_timezone) == "custom" else RESULT_TIMEZONE_UTC
+        default_value = (
+            current_timezone
+            if _current_timezone_mode(current_timezone) == "custom"
+            else RESULT_TIMEZONE_UTC
+        )
 
         if user_input is not None:
             result_timezone = user_input[CONF_RESULT_TIMEZONE].strip()
@@ -295,14 +332,25 @@ class SpeedtestTrackerOptionsFlow(config_entries.OptionsFlowWithReload):
             else:
                 return self.async_create_entry(
                     title="",
-                    data={**self._pending_options, CONF_RESULT_TIMEZONE: result_timezone},
+                    data={
+                        **self._pending_options,
+                        CONF_RESULT_TIMEZONE: result_timezone,
+                    },
                 )
 
         schema = vol.Schema(
             {
-                vol.Required(CONF_RESULT_TIMEZONE, default=default_value): SelectSelector(
-                    SelectSelectorConfig(options=_ALL_TIMEZONES, mode=SelectSelectorMode.DROPDOWN, custom_value=True)
+                vol.Required(
+                    CONF_RESULT_TIMEZONE, default=default_value
+                ): SelectSelector(
+                    SelectSelectorConfig(
+                        options=_ALL_TIMEZONES,
+                        mode=SelectSelectorMode.DROPDOWN,
+                        custom_value=True,
+                    )
                 ),
             }
         )
-        return self.async_show_form(step_id="custom_timezone", data_schema=schema, errors=errors)
+        return self.async_show_form(
+            step_id="custom_timezone", data_schema=schema, errors=errors
+        )

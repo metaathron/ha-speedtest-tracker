@@ -1,10 +1,10 @@
 """Tests for the Speedtest Tracker API client."""
-from __future__ import annotations
 
-import pytest
+from __future__ import annotations
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+import pytest
 from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.speedtest_tracker.api import (
@@ -66,7 +66,10 @@ async def test_run_speedtest_posts(
 ) -> None:
     aioclient_mock.post(
         f"{BASE_URL}{RUN_PATH}",
-        json={"data": {"status": "running"}, "message": "Speedtest added to the queue."},
+        json={
+            "data": {"status": "running"},
+            "message": "Speedtest added to the queue.",
+        },
     )
     client = _make_client(hass)
 

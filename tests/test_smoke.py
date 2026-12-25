@@ -1,4 +1,5 @@
 """Smoke test: confirm the integration is discoverable and importable in the harness."""
+
 from __future__ import annotations
 
 from homeassistant.core import HomeAssistant

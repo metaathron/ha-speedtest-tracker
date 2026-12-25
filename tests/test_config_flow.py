@@ -1,13 +1,13 @@
 """Tests for the Speedtest Tracker config and options flow."""
+
 from __future__ import annotations
 
 from unittest.mock import AsyncMock, patch
 
-import pytest
-
 from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.speedtest_tracker.api import (

@@ -1,4 +1,5 @@
 """Button platform for Speedtest Tracker."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -15,7 +16,9 @@ if TYPE_CHECKING:
 
 
 async def async_setup_entry(
-    hass: HomeAssistant, entry: "SpeedtestTrackerConfigEntry", async_add_entities: AddEntitiesCallback
+    hass: HomeAssistant,
+    entry: SpeedtestTrackerConfigEntry,
+    async_add_entities: AddEntitiesCallback,
 ) -> None:
     coordinator = entry.runtime_data
     async_add_entities([SpeedtestTrackerRunButton(coordinator, entry)])

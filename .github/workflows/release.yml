@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  zip:
+    name: Attach integration zip to release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Set version in manifest.json to the release tag
+        shell: bash
+        run: |
+          tag="${{ github.event.release.tag_name }}"
+          version="${tag#v}"
+          python3 -c "
+          import json
+          path = 'custom_components/speedtest_tracker/manifest.json'
+          with open(path) as f:
+              manifest = json.load(f)
+          manifest['version'] = '${version}'
+          with open(path, 'w') as f:
+              json.dump(manifest, f, indent=2)
+              f.write('\n')
+          "
+
+      - name: Zip the integration directory
+        shell: bash
+        run: |
+          cd custom_components/speedtest_tracker
+          zip -r speedtest_tracker.zip . -x '__pycache__/*'
+
+      - name: Upload zip to the release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" \
+            "custom_components/speedtest_tracker/speedtest_tracker.zip" \
+            --repo "${{ github.repository }}" \
+            --clobber

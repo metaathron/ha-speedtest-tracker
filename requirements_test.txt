@@ -1,0 +1,7 @@
+pytest-homeassistant==2026.12.3
+# pytest-homeassistant 2026.12.3 pulls in habluetooth 10.0.1 transitively via
+# the homeassistant package, but its own session-wide bluetooth-adapter mock
+# patches an attribute (habluetooth.util.recover_adapter) that was renamed in
+# habluetooth >= 8.0.0. Pin the last compatible release until a newer
+# pytest-homeassistant release fixes this upstream.
+habluetooth==7.2.1

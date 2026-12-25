@@ -213,7 +213,6 @@ If unsure, check the `APP_TIMEZONE` / `DISPLAY_TIMEZONE` environment variables o
 
 ## Notes
 
-- During running tests, last valid values are preserved
 - Statistics are separated into a dedicated device for clarity
 
 ---

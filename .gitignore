@@ -140,3 +140,26 @@ OZW_Log.txt
 .cloud/
 deps/
 tts/
+
+# Linters
+.ruff_cache/
+
+# Built packages (the release workflow creates them)
+*.zip
+
+# Secrets
+.env.*
+secrets.yaml
+
+# Local tools and leftovers
+.claude/
+.trash_delete_me_manually/
+_to_delete/
+*.bak
+*.orig
+*.rej
+*.tmp
+
+# Operating system
+Thumbs.db
+desktop.ini

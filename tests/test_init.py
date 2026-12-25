@@ -1,6 +1,8 @@
 """Tests for setting up and unloading a Speedtest Tracker config entry."""
 from __future__ import annotations
 
+import pytest
+
 from homeassistant.core import HomeAssistant
 from homeassistant.config_entries import ConfigEntryState
 from pytest_homeassistant.common import MockConfigEntry
@@ -93,3 +95,22 @@ async def test_webhook_triggers_refresh(
     # The webhook handler requests a coordinator refresh; confirm the
     # coordinator is still healthy and holds fresh data (no exception raised).
     assert entry.runtime_data.last_update_success
+
+
+@pytest.mark.parametrize(
+    ("language", "name"),
+    [("en", "Run test"), ("cs", "Spustit test"), ("de", "Test starten")],
+)
+async def test_button_name_is_translated(
+    hass: HomeAssistant, aioclient_mock, language: str, name: str
+) -> None:
+    hass.config.language = language
+    _mock_api(aioclient_mock)
+    entry = MockConfigEntry(domain=DOMAIN, unique_id=BASE_URL, data=ENTRY_DATA)
+    entry.add_to_hass(hass)
+
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    (button,) = hass.states.async_all("button")
+    assert button.name.endswith(name)

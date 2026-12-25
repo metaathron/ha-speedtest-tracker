@@ -110,6 +110,9 @@
       "upload_max": {"name": "Upload max"},
       "total_results": {"name": "Total results"}
     },
+    "button": {
+      "run_test": {"name": "Run test"}
+    },
     "binary_sensor": {
       "healthy": {"name": "Healthy"},
       "scheduled": {"name": "Scheduled"}

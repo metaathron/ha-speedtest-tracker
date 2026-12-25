@@ -1,0 +1,48 @@
+name: Release
+
+# Attaches <domain>.zip to a release. HACS installs it (see zip_release in
+# hacs.json) and GitHub counts its downloads.
+
+on:
+  release:
+    types: [published]
+  # Adds the archive to a release that already exists.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of an existing release, e.g. v1.0.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
+      - name: Create the archive
+        run: |
+          manifest=$(ls custom_components/*/manifest.json)
+          domain=$(jq -er .domain "$manifest")
+          version=$(jq -er .version "$manifest")
+          if [ "$version" != "${TAG#v}" ]; then
+            echo "::warning::Version $version in manifest.json differs from the tag, using ${TAG#v}"
+            jq --arg version "${TAG#v}" '.version = $version' "$manifest" > "$RUNNER_TEMP/manifest.json"
+            cp "$RUNNER_TEMP/manifest.json" "$manifest"
+          fi
+          expected=$(jq -r '.filename // empty' hacs.json)
+          if [ -n "$expected" ] && [ "$expected" != "$domain.zip" ]; then
+            echo "::error::filename in hacs.json has to be $domain.zip"
+            exit 1
+          fi
+          cd "custom_components/$domain"
+          zip -r "$RUNNER_TEMP/$domain.zip" . -x '*__pycache__*'
+          echo "ARCHIVE=$RUNNER_TEMP/$domain.zip" >> "$GITHUB_ENV"
+      - name: Attach it to the release
+        run: gh release upload "$TAG" "$ARCHIVE" --clobber --repo "$GITHUB_REPOSITORY"

@@ -1,17 +1,20 @@
 version: 2
 updates:
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
-      interval: "weekly"
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
 
-  - package-ecosystem: "pip"
-    directory: "/"
+  - package-ecosystem: pip
+    directory: /
     schedule:
-      interval: "weekly"
-    # Home Assistant's version here is driven by the pytest-homeassistant
-    # pin in requirements_test.txt, not by HACS's minimum version in
-    # hacs.json, so let Dependabot keep it current with new test releases.
-    ignore:
-      # Pinned until pytest-homeassistant supports habluetooth >= 8
-      - dependency-name: "habluetooth"
+      interval: monthly
+    # Only the Home Assistant test package may be updated automatically. It
+    # brings the matching versions of everything it needs (habluetooth, ...).
+    # Runtime requirements have deliberately low minimums, so Dependabot must
+    # not touch them.
+    allow:
+      - dependency-name: "pytest-homeassistant"

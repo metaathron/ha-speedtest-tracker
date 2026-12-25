@@ -110,6 +110,9 @@
       "upload_max": {"name": "Nahrávání – max"},
       "total_results": {"name": "Celkový počet výsledků"}
     },
+    "button": {
+      "run_test": {"name": "Spustit test"}
+    },
     "binary_sensor": {
       "healthy": {"name": "V pořádku"},
       "scheduled": {"name": "Naplánováno"}

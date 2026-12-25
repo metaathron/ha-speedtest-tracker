@@ -4,4 +4,4 @@ pytest-homeassistant==2026.12.3
 # patches an attribute (habluetooth.util.recover_adapter) that was renamed in
 # habluetooth >= 8.0.0. Pin the last compatible release until a newer
 # pytest-homeassistant release fixes this upstream.
-habluetooth==7.2.1
+habluetooth==10.0.1

@@ -4,6 +4,10 @@
 
 - The name of the **Run test** button is translated (Czech, German).
 
+### Changed
+
+- Added the category shown in the Home Assistant Marketplace.
+
 ### Development
 
 - Added linting and checks of the release package and translations.

@@ -1,10 +1,12 @@
 {
   "domain": "speedtest_tracker",
   "name": "Speedtest Tracker",
+  "categories": ["computers_network.monitoring"],
   "codeowners": [
     "@metaathron"
   ],
   "config_flow": true,
+  "connectivity": ["network"],
   "dependencies": [
     "webhook"
   ],

@@ -18,6 +18,13 @@
           "local_only": "Accept webhook calls only from the local network. Turn this off if Speedtest Tracker reaches Home Assistant over the internet."
         }
       },
+      "reauth_confirm": {
+        "title": "Enter a new Bearer token",
+        "description": "{name} refused the stored Bearer token.",
+        "data": {
+          "bearer_token": "Bearer token"
+        }
+      },
       "reconfigure": {
         "title": "Reconfigure Speedtest Tracker",
         "data": {
@@ -43,6 +50,7 @@
       "unknown": "Unexpected error. Check Home Assistant logs."
     },
     "abort": {
+      "reauth_successful": "The new credentials work.",
       "already_configured": "This Speedtest Tracker endpoint is already configured.",
       "reconfigure_successful": "Configuration updated successfully."
     }

@@ -18,6 +18,13 @@
           "local_only": "Přijímat volání webhooku jen z místní sítě. Vypněte, pokud se Speedtest Tracker připojuje k Home Assistantu přes internet."
         }
       },
+      "reauth_confirm": {
+        "title": "Zadejte nový Bearer token",
+        "description": "{name} odmítl uložený Bearer token.",
+        "data": {
+          "bearer_token": "Bearer token"
+        }
+      },
       "reconfigure": {
         "title": "Přenastavit Speedtest Tracker",
         "data": {
@@ -43,6 +50,7 @@
       "unknown": "Neočekávaná chyba. Zkontrolujte logy Home Assistant."
     },
     "abort": {
+      "reauth_successful": "Nové přihlašovací údaje fungují.",
       "already_configured": "Tento endpoint Speedtest Tracker je již nakonfigurován.",
       "reconfigure_successful": "Konfigurace byla úspěšně aktualizována."
     }

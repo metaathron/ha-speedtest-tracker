@@ -33,7 +33,6 @@ class SpeedtestTrackerRunButton(SpeedtestTrackerCoordinatorEntity, ButtonEntity)
         self._attr_has_entity_name = True
         self._attr_translation_key = "run_test"
         self._attr_icon = "mdi:speedometer"
-        self._attr_suggested_object_id = "speedtest_tracker_run_test"
 
     async def async_press(self) -> None:
         await self.coordinator.api.run_speedtest()

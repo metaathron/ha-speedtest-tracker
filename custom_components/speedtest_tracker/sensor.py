@@ -45,14 +45,12 @@ class SpeedtestTrackerSensorDescription(SensorEntityDescription):
     value_fn: Callable[[dict[str, Any]], Any]
     attr_fn: Callable[[dict[str, Any], ConfigEntry], dict[str, Any]] | None = None
     stats_device: bool = False
-    object_id: str
     entity_category = None
 
 
 CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     SpeedtestTrackerSensorDescription(
         key="download",
-        object_id="speedtest_tracker_download",
         icon="mdi:download-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
         value_fn=lambda data: (
@@ -66,7 +64,6 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     ),
     SpeedtestTrackerSensorDescription(
         key="upload",
-        object_id="speedtest_tracker_upload",
         icon="mdi:upload-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
         value_fn=lambda data: (
@@ -80,28 +77,24 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     ),
     SpeedtestTrackerSensorDescription(
         key="ping",
-        object_id="speedtest_tracker_ping",
         icon="mdi:timer-outline",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
         value_fn=lambda data: _dig(data, "latest", "ping"),
     ),
     SpeedtestTrackerSensorDescription(
         key="packet_loss",
-        object_id="speedtest_tracker_packet_loss",
         icon="mdi:percent-outline",
         native_unit_of_measurement=PERCENTAGE,
         value_fn=lambda data: _dig(data, "latest", "data", "packetLoss"),
     ),
     SpeedtestTrackerSensorDescription(
         key="ping_jitter",
-        object_id="speedtest_tracker_ping_jitter",
         icon="mdi:waves-arrow-right",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
         value_fn=lambda data: _dig(data, "latest", "data", "ping", "jitter"),
     ),
     SpeedtestTrackerSensorDescription(
         key="download_latency_low",
-        object_id="speedtest_tracker_download_latency_low",
         icon="mdi:download",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
         value_fn=lambda data: _dig(
@@ -110,7 +103,6 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     ),
     SpeedtestTrackerSensorDescription(
         key="download_latency_iqm",
-        object_id="speedtest_tracker_download_latency_iqm",
         icon="mdi:download",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
         value_fn=lambda data: _dig(
@@ -119,7 +111,6 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     ),
     SpeedtestTrackerSensorDescription(
         key="download_latency_high",
-        object_id="speedtest_tracker_download_latency_high",
         icon="mdi:download",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
         value_fn=lambda data: _dig(
@@ -128,7 +119,6 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     ),
     SpeedtestTrackerSensorDescription(
         key="download_jitter",
-        object_id="speedtest_tracker_download_jitter",
         icon="mdi:download",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
         value_fn=lambda data: _dig(
@@ -137,28 +127,24 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     ),
     SpeedtestTrackerSensorDescription(
         key="upload_latency_low",
-        object_id="speedtest_tracker_upload_latency_low",
         icon="mdi:upload",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
         value_fn=lambda data: _dig(data, "latest", "data", "upload", "latency", "low"),
     ),
     SpeedtestTrackerSensorDescription(
         key="upload_latency_iqm",
-        object_id="speedtest_tracker_upload_latency_iqm",
         icon="mdi:upload",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
         value_fn=lambda data: _dig(data, "latest", "data", "upload", "latency", "iqm"),
     ),
     SpeedtestTrackerSensorDescription(
         key="upload_latency_high",
-        object_id="speedtest_tracker_upload_latency_high",
         icon="mdi:upload",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
         value_fn=lambda data: _dig(data, "latest", "data", "upload", "latency", "high"),
     ),
     SpeedtestTrackerSensorDescription(
         key="upload_jitter",
-        object_id="speedtest_tracker_upload_jitter",
         icon="mdi:upload",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
         value_fn=lambda data: _dig(
@@ -167,21 +153,18 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     ),
     SpeedtestTrackerSensorDescription(
         key="download_elapsed",
-        object_id="speedtest_tracker_download_elapsed",
         icon="mdi:clock-outline",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
         value_fn=lambda data: _dig(data, "latest", "data", "download", "elapsed"),
     ),
     SpeedtestTrackerSensorDescription(
         key="upload_elapsed",
-        object_id="speedtest_tracker_upload_elapsed",
         icon="mdi:clock-outline",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
         value_fn=lambda data: _dig(data, "latest", "data", "upload", "elapsed"),
     ),
     SpeedtestTrackerSensorDescription(
         key="server",
-        object_id="speedtest_tracker_server",
         icon="mdi:server-network",
         value_fn=lambda data: _dig(data, "latest", "data", "server", "name"),
         attr_fn=lambda data, entry: {
@@ -196,7 +179,6 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     ),
     SpeedtestTrackerSensorDescription(
         key="status",
-        object_id="speedtest_tracker_status",
         icon="mdi:list-status",
         value_fn=lambda data: _dig(data, "latest", "status"),
         attr_fn=lambda data, entry: {
@@ -207,14 +189,12 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     ),
     SpeedtestTrackerSensorDescription(
         key="last_test_time",
-        object_id="speedtest_tracker_last_test_time",
         icon="mdi:clock-time-eight-outline",
         device_class=SensorDeviceClass.TIMESTAMP,
         value_fn=lambda data: _dig(data, "latest", "updated_at"),
     ),
     SpeedtestTrackerSensorDescription(
         key="result_url",
-        object_id="speedtest_tracker_result_url",
         icon="mdi:link-variant",
         value_fn=lambda data: _dig(data, "latest", "data", "result", "url"),
     ),
@@ -223,7 +203,6 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
 STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     SpeedtestTrackerSensorDescription(
         key="ping_avg",
-        object_id="speedtest_tracker_statistics_ping_avg",
         icon="mdi:timer-outline",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
         value_fn=lambda data: _dig(data, "stats", "ping", "avg"),
@@ -231,7 +210,6 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     ),
     SpeedtestTrackerSensorDescription(
         key="ping_min",
-        object_id="speedtest_tracker_statistics_ping_min",
         icon="mdi:timer-outline",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
         value_fn=lambda data: _dig(data, "stats", "ping", "min"),
@@ -239,7 +217,6 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     ),
     SpeedtestTrackerSensorDescription(
         key="ping_max",
-        object_id="speedtest_tracker_statistics_ping_max",
         icon="mdi:timer-outline",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
         value_fn=lambda data: _dig(data, "stats", "ping", "max"),
@@ -247,7 +224,6 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     ),
     SpeedtestTrackerSensorDescription(
         key="download_avg",
-        object_id="speedtest_tracker_statistics_download_avg",
         icon="mdi:download-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
         value_fn=lambda data: (
@@ -259,7 +235,6 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     ),
     SpeedtestTrackerSensorDescription(
         key="download_min",
-        object_id="speedtest_tracker_statistics_download_min",
         icon="mdi:download-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
         value_fn=lambda data: (
@@ -271,7 +246,6 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     ),
     SpeedtestTrackerSensorDescription(
         key="download_max",
-        object_id="speedtest_tracker_statistics_download_max",
         icon="mdi:download-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
         value_fn=lambda data: (
@@ -283,7 +257,6 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     ),
     SpeedtestTrackerSensorDescription(
         key="upload_avg",
-        object_id="speedtest_tracker_statistics_upload_avg",
         icon="mdi:upload-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
         value_fn=lambda data: (
@@ -295,7 +268,6 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     ),
     SpeedtestTrackerSensorDescription(
         key="upload_min",
-        object_id="speedtest_tracker_statistics_upload_min",
         icon="mdi:upload-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
         value_fn=lambda data: (
@@ -307,7 +279,6 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     ),
     SpeedtestTrackerSensorDescription(
         key="upload_max",
-        object_id="speedtest_tracker_statistics_upload_max",
         icon="mdi:upload-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
         value_fn=lambda data: (
@@ -319,7 +290,6 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     ),
     SpeedtestTrackerSensorDescription(
         key="total_results",
-        object_id="speedtest_tracker_statistics_total_results",
         icon="mdi:counter",
         value_fn=lambda data: _dig(data, "stats", "total_results"),
         stats_device=True,
@@ -356,7 +326,6 @@ class SpeedtestTrackerSensor(SpeedtestTrackerCoordinatorEntity, SensorEntity):
         self._attr_unique_id = f"{entry.entry_id}_{description.key}"
         self._attr_has_entity_name = True
         self._attr_translation_key = description.key
-        self._attr_suggested_object_id = description.object_id
 
     @property
     def native_value(self):

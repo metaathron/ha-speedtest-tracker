@@ -8,6 +8,7 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant
+from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.event import async_call_later
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
@@ -15,8 +16,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from .api import (
     SpeedtestTrackerApiClient,
     SpeedtestTrackerApiClientAuthenticationError,
-    SpeedtestTrackerApiClientCommunicationError,
-    SpeedtestTrackerApiClientInvalidResponseError,
+    SpeedtestTrackerApiClientError,
 )
 from .const import (
     CONF_BASE_URL,
@@ -106,9 +106,6 @@ class SpeedtestTrackerCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             stats_payload = await self.api.get_stats()
             return self._merge_keep_previous_when_running(latest_payload, stats_payload)
         except SpeedtestTrackerApiClientAuthenticationError as err:
-            raise UpdateFailed(f"Authentication failed: {err}") from err
-        except (
-            SpeedtestTrackerApiClientCommunicationError,
-            SpeedtestTrackerApiClientInvalidResponseError,
-        ) as err:
+            raise ConfigEntryAuthFailed(str(err)) from err
+        except SpeedtestTrackerApiClientError as err:
             raise UpdateFailed(str(err)) from err

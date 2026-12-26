@@ -2,6 +2,8 @@
 
 ### New
 
+- When Speedtest Tracker refuses the Bearer token, Home Assistant asks for a new one.
+- Diagnostics can be downloaded from the page of the integration. IP addresses, the provider and the token are hidden.
 - Option **Local network only** ignores webhook calls from the internet. It is on for new installations; existing ones keep accepting all calls until you turn it on in **Reconfigure**.
 - The name of the **Run test** button is translated (Czech, German).
 
@@ -12,6 +14,7 @@
 
 ### Development
 
+- The installation steps in the README are hidden in the Home Assistant Marketplace.
 - Tightened the permissions of the GitHub workflows, pinned the actions they use and added a security policy.
 - Added linting and checks of the release package and translations.
 

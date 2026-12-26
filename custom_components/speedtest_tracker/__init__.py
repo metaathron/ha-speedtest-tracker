@@ -7,7 +7,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 
-from .const import CONF_WEBHOOK_ID, DOMAIN, PLATFORMS
+from .const import CONF_LOCAL_ONLY, CONF_WEBHOOK_ID, DOMAIN, PLATFORMS
 from .coordinator import SpeedtestTrackerCoordinator
 
 SIGNAL_WEBHOOK_REFRESH = f"{DOMAIN}_webhook_refresh"
@@ -37,6 +37,8 @@ async def async_setup_entry(
         f"{DOMAIN}_{entry.title}",
         webhook_id,
         _handle_webhook,
+        # Entries from before this option keep accepting requests from anywhere.
+        local_only=entry.data.get(CONF_LOCAL_ONLY, False),
         allowed_methods=("POST", "GET"),
     )
 

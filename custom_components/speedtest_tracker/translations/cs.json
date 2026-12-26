@@ -10,10 +10,12 @@
           "scan_interval": "Interval aktualizace (sekundy)",
           "timeout": "Timeout (sekundy)",
           "verify_ssl": "Ověřovat SSL",
-          "webhook_id": "ID webhooku"
+          "webhook_id": "ID webhooku",
+          "local_only": "Jen z místní sítě"
         },
         "data_description": {
-          "webhook_id": "Je předvyplněno náhodné ID. Ponechte ho dlouhé a náhodné – funguje jako neautentizovaný token: kdokoli, kdo ho zná, může webhook zavolat. Měňte ho pouze v případě, že potřebujete vlastní hodnotu."
+          "webhook_id": "Je předvyplněno náhodné ID. Ponechte ho dlouhé a náhodné – funguje jako neautentizovaný token: kdokoli, kdo ho zná, může webhook zavolat. Měňte ho pouze v případě, že potřebujete vlastní hodnotu.",
+          "local_only": "Přijímat volání webhooku jen z místní sítě. Vypněte, pokud se Speedtest Tracker připojuje k Home Assistantu přes internet."
         }
       },
       "reconfigure": {
@@ -23,10 +25,12 @@
           "bearer_token": "Bearer token",
           "timeout": "Timeout (sekundy)",
           "verify_ssl": "Ověřovat SSL",
-          "webhook_id": "ID webhooku"
+          "webhook_id": "ID webhooku",
+          "local_only": "Jen z místní sítě"
         },
         "data_description": {
-          "webhook_id": "Je předvyplněno náhodné ID. Ponechte ho dlouhé a náhodné – funguje jako neautentizovaný token: kdokoli, kdo ho zná, může webhook zavolat. Měňte ho pouze v případě, že potřebujete vlastní hodnotu."
+          "webhook_id": "Je předvyplněno náhodné ID. Ponechte ho dlouhé a náhodné – funguje jako neautentizovaný token: kdokoli, kdo ho zná, může webhook zavolat. Měňte ho pouze v případě, že potřebujete vlastní hodnotu.",
+          "local_only": "Přijímat volání webhooku jen z místní sítě. Vypněte, pokud se Speedtest Tracker připojuje k Home Assistantu přes internet."
         }
       }
     },

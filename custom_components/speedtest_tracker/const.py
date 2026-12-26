@@ -11,6 +11,7 @@ CONF_SCAN_INTERVAL = "scan_interval"
 CONF_TIMEOUT = "timeout"
 CONF_VERIFY_SSL = "verify_ssl"
 CONF_WEBHOOK_ID = "webhook_id"
+CONF_LOCAL_ONLY = "local_only"
 CONF_RESULT_TIMEZONE = "result_timezone"
 
 DEFAULT_SCAN_INTERVAL = 300

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from unittest.mock import patch
+
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 import pytest
@@ -10,6 +12,7 @@ from pytest_homeassistant.common import MockConfigEntry
 from custom_components.speedtest_tracker.const import (
     CONF_BASE_URL,
     CONF_BEARER_TOKEN,
+    CONF_LOCAL_ONLY,
     CONF_SCAN_INTERVAL,
     CONF_TIMEOUT,
     CONF_VERIFY_SSL,
@@ -91,6 +94,36 @@ async def test_webhook_triggers_refresh(
     # The webhook handler requests a coordinator refresh; confirm the
     # coordinator is still healthy and holds fresh data (no exception raised).
     assert entry.runtime_data.last_update_success
+
+
+@pytest.mark.parametrize(
+    ("extra", "refreshed"),
+    [({}, True), ({CONF_LOCAL_ONLY: False}, True), ({CONF_LOCAL_ONLY: True}, False)],
+)
+async def test_webhook_from_the_internet(
+    hass: HomeAssistant,
+    hass_client_no_auth,
+    aioclient_mock,
+    extra: dict[str, bool],
+    refreshed: bool,
+) -> None:
+    """Outside calls are ignored if limited; older entries are not limited."""
+    _mock_api(aioclient_mock)
+    entry = MockConfigEntry(
+        domain=DOMAIN, unique_id=BASE_URL, data={**ENTRY_DATA, **extra}
+    )
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    client = await hass_client_no_auth()
+    with (
+        patch("homeassistant.util.network.is_local", return_value=False),
+        patch.object(entry.runtime_data, "async_request_refresh") as refresh,
+    ):
+        resp = await client.post(f"/api/webhook/{ENTRY_DATA[CONF_WEBHOOK_ID]}")
+    assert resp.status == 200
+    assert refresh.called is refreshed
 
 
 @pytest.mark.parametrize(

@@ -17,6 +17,8 @@ from homeassistant.helpers.selector import (
     SelectSelectorConfig,
     SelectSelectorMode,
     TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
 )
 from homeassistant.util import dt as dt_util
 import voluptuous as vol
@@ -32,6 +34,7 @@ from .api import (
 from .const import (
     CONF_BASE_URL,
     CONF_BEARER_TOKEN,
+    CONF_LOCAL_ONLY,
     CONF_RESULT_TIMEZONE,
     CONF_SCAN_INTERVAL,
     CONF_TIMEOUT,
@@ -44,6 +47,9 @@ from .const import (
     RESULT_TIMEZONE_LOCAL,
     RESULT_TIMEZONE_UTC,
 )
+
+# Hidden while typing; the eye icon in the field shows the value.
+SECRET = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 
 _ALL_TIMEZONES = sorted(available_timezones())
 _TIMEZONE_MODES = ["utc", "local", "custom"]
@@ -119,13 +125,14 @@ class SpeedtestTrackerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         CONF_VERIFY_SSL: bool(user_input[CONF_VERIFY_SSL]),
                         CONF_SCAN_INTERVAL: int(user_input[CONF_SCAN_INTERVAL]),
                         CONF_WEBHOOK_ID: user_input[CONF_WEBHOOK_ID].strip(),
+                        CONF_LOCAL_ONLY: bool(user_input[CONF_LOCAL_ONLY]),
                     },
                 )
 
         schema = vol.Schema(
             {
                 vol.Required(CONF_BASE_URL): TextSelector(),
-                vol.Required(CONF_BEARER_TOKEN): TextSelector(),
+                vol.Required(CONF_BEARER_TOKEN): SECRET,
                 vol.Required(
                     CONF_SCAN_INTERVAL, default=DEFAULT_SCAN_INTERVAL
                 ): NumberSelector(NumberSelectorConfig(min=10, max=86400, mode="box")),
@@ -136,6 +143,7 @@ class SpeedtestTrackerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 vol.Required(
                     CONF_WEBHOOK_ID, default=self._webhook_id_default
                 ): TextSelector(),
+                vol.Required(CONF_LOCAL_ONLY, default=True): BooleanSelector(),
             }
         )
         return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
@@ -160,6 +168,7 @@ class SpeedtestTrackerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 CONF_TIMEOUT: int(user_input[CONF_TIMEOUT]),
                 CONF_VERIFY_SSL: bool(user_input[CONF_VERIFY_SSL]),
                 CONF_WEBHOOK_ID: user_input[CONF_WEBHOOK_ID].strip(),
+                CONF_LOCAL_ONLY: bool(user_input[CONF_LOCAL_ONLY]),
             }
             try:
                 await _validate_input(self.hass, merged)
@@ -188,6 +197,7 @@ class SpeedtestTrackerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         CONF_TIMEOUT: merged[CONF_TIMEOUT],
                         CONF_VERIFY_SSL: merged[CONF_VERIFY_SSL],
                         CONF_WEBHOOK_ID: merged[CONF_WEBHOOK_ID],
+                        CONF_LOCAL_ONLY: merged[CONF_LOCAL_ONLY],
                     },
                 )
                 await self.hass.config_entries.async_reload(entry.entry_id)
@@ -200,7 +210,7 @@ class SpeedtestTrackerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 ): TextSelector(),
                 vol.Required(
                     CONF_BEARER_TOKEN, default=entry.data[CONF_BEARER_TOKEN]
-                ): TextSelector(),
+                ): SECRET,
                 vol.Required(
                     CONF_TIMEOUT,
                     default=entry.options.get(
@@ -216,6 +226,10 @@ class SpeedtestTrackerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 vol.Required(
                     CONF_WEBHOOK_ID, default=self._webhook_id_default
                 ): TextSelector(),
+                # Entries from before this option accept requests from anywhere.
+                vol.Required(
+                    CONF_LOCAL_ONLY, default=entry.data.get(CONF_LOCAL_ONLY, False)
+                ): BooleanSelector(),
             }
         )
         return self.async_show_form(

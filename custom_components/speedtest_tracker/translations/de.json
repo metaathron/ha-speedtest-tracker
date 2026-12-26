@@ -10,10 +10,12 @@
           "scan_interval": "Prüfintervall (Sekunden)",
           "timeout": "Timeout (Sekunden)",
           "verify_ssl": "SSL Überprüfen",
-          "webhook_id": "Webhook-ID"
+          "webhook_id": "Webhook-ID",
+          "local_only": "Nur lokales Netzwerk"
         },
         "data_description": {
-          "webhook_id": "Es wird eine zufällige ID im Voraus ausgefüllt. Wähle eine lange und zufällige ID – sie fungiert als nicht authentifiziertes Token: Jeder, der sie kennt, kann deine Webhook-URL aufrufen. Änder sie nur, wenn du einen bestimmten Wert benötigst."
+          "webhook_id": "Es wird eine zufällige ID im Voraus ausgefüllt. Wähle eine lange und zufällige ID – sie fungiert als nicht authentifiziertes Token: Jeder, der sie kennt, kann deine Webhook-URL aufrufen. Änder sie nur, wenn du einen bestimmten Wert benötigst.",
+          "local_only": "Webhook-Aufrufe nur aus dem lokalen Netzwerk annehmen. Deaktivieren, wenn Speedtest Tracker Home Assistant über das Internet erreicht."
         }
       },
       "reconfigure": {
@@ -23,10 +25,12 @@
           "bearer_token": "Bearer-token",
           "timeout": "Timeout (Sekunden)",
           "verify_ssl": "SSL Überprüfen",
-          "webhook_id": "Webhook-ID"
+          "webhook_id": "Webhook-ID",
+          "local_only": "Nur lokales Netzwerk"
         },
         "data_description": {
-          "webhook_id": "Es wird eine zufällige ID im Voraus ausgefüllt. Wähle eine lange und zufällige ID – sie fungiert als nicht authentifiziertes Token: Jeder, der sie kennt, kann deine Webhook-URL aufrufen. Änder sie nur, wenn du einen bestimmten Wert benötigst."
+          "webhook_id": "Es wird eine zufällige ID im Voraus ausgefüllt. Wähle eine lange und zufällige ID – sie fungiert als nicht authentifiziertes Token: Jeder, der sie kennt, kann deine Webhook-URL aufrufen. Änder sie nur, wenn du einen bestimmten Wert benötigst.",
+          "local_only": "Webhook-Aufrufe nur aus dem lokalen Netzwerk annehmen. Deaktivieren, wenn Speedtest Tracker Home Assistant über das Internet erreicht."
         }
       }
     },

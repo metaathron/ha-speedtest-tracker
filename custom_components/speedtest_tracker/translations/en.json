@@ -10,10 +10,12 @@
           "scan_interval": "Scan interval (seconds)",
           "timeout": "Timeout (seconds)",
           "verify_ssl": "Verify SSL",
-          "webhook_id": "Webhook ID"
+          "webhook_id": "Webhook ID",
+          "local_only": "Local network only"
         },
         "data_description": {
-          "webhook_id": "A pre-filled random ID is provided. Keep it long and random — it acts as an unauthenticated token: anyone who knows it can call your webhook URL. Only change it if you need a specific value."
+          "webhook_id": "A pre-filled random ID is provided. Keep it long and random — it acts as an unauthenticated token: anyone who knows it can call your webhook URL. Only change it if you need a specific value.",
+          "local_only": "Accept webhook calls only from the local network. Turn this off if Speedtest Tracker reaches Home Assistant over the internet."
         }
       },
       "reconfigure": {
@@ -23,10 +25,12 @@
           "bearer_token": "Bearer token",
           "timeout": "Timeout (seconds)",
           "verify_ssl": "Verify SSL",
-          "webhook_id": "Webhook ID"
+          "webhook_id": "Webhook ID",
+          "local_only": "Local network only"
         },
         "data_description": {
-          "webhook_id": "A pre-filled random ID is provided. Keep it long and random — it acts as an unauthenticated token: anyone who knows it can call your webhook URL. Only change it if you need a specific value."
+          "webhook_id": "A pre-filled random ID is provided. Keep it long and random — it acts as an unauthenticated token: anyone who knows it can call your webhook URL. Only change it if you need a specific value.",
+          "local_only": "Accept webhook calls only from the local network. Turn this off if Speedtest Tracker reaches Home Assistant over the internet."
         }
       }
     },

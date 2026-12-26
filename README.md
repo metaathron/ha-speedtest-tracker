@@ -60,6 +60,7 @@ Home Assistant picks the matching language automatically based on its own UI lan
    - Timeout
    - SSL verification (optional)
    - Webhook ID (a long random value is pre-filled — see [Webhook Setup](#webhook-setup))
+   - Local network only (webhook calls from the internet are ignored)
 
 ---
 
@@ -172,6 +173,10 @@ The Webhook ID is a configurable field in the config flow (both initial setup an
 > **Security note:** the webhook endpoint is unauthenticated — anyone who knows the webhook ID can trigger it. Keep it a long, random string, don't share it publicly, and rotate it (via **Reconfigure**) if you suspect it has leaked.
 
 If you're upgrading from an older version of this integration that already had an auto-generated webhook ID, that existing value is kept as-is and simply becomes editable — open **Reconfigure** if you want to change it, otherwise nothing changes for you.
+
+### Local network only
+
+With this option on, webhook calls from outside your local network are ignored. It is on for new installations. Entries created before the option existed keep accepting calls from anywhere, so nothing stops working after an update; turn it on in **Reconfigure** if Speedtest Tracker runs in your network.
 
 ### Finding the webhook URL
 

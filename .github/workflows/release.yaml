@@ -13,18 +13,20 @@ on:
         description: Tag of an existing release, e.g. v1.0.0
         required: true
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
   zip:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # to attach the archive
     env:
       TAG: ${{ github.event.release.tag_name || inputs.tag }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
       - name: Create the archive
         run: |

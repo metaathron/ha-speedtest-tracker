@@ -2,14 +2,17 @@
 
 ### New
 
+- Option **Local network only** ignores webhook calls from the internet. It is on for new installations; existing ones keep accepting all calls until you turn it on in **Reconfigure**.
 - The name of the **Run test** button is translated (Czech, German).
 
 ### Changed
 
+- The Bearer token field hides the token; the eye icon shows it.
 - Added the category shown in the Home Assistant Marketplace.
 
 ### Development
 
+- Tightened the permissions of the GitHub workflows, pinned the actions they use and added a security policy.
 - Added linting and checks of the release package and translations.
 
 ## v1.3.1

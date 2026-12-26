@@ -4,6 +4,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # Give a compromised release time to be found.
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ["*"]
@@ -12,6 +15,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # Give a compromised release time to be found.
+    cooldown:
+      default-days: 7
     # Only the Home Assistant test package may be updated automatically. It
     # brings the matching versions of everything it needs (habluetooth, ...).
     # Runtime requirements have deliberately low minimums, so Dependabot must

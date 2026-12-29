@@ -120,6 +120,7 @@ Refer to the [Speedtest Tracker documentation](https://docs.speedtest-tracker.de
 
 ## Binary Sensors
 
+- Test running – on from the start of a test until its result is read. Tests started by the button are noticed right away, scheduled ones only if Home Assistant polls during them, so lower the scan interval (for example to 30 seconds) if you need them
 - Healthy
 - Scheduled
 

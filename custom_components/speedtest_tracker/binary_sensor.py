@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.components.binary_sensor import (
+    BinarySensorDeviceClass,
     BinarySensorEntity,
     BinarySensorEntityDescription,
 )
@@ -35,6 +36,12 @@ class SpeedtestTrackerBinarySensorDescription(BinarySensorEntityDescription):
 
 
 DESCRIPTIONS = (
+    # The other entities keep the last result during a test.
+    SpeedtestTrackerBinarySensorDescription(
+        key="running",
+        device_class=BinarySensorDeviceClass.RUNNING,
+        value_fn=lambda data: _dig(data, "meta", "currently_running"),
+    ),
     SpeedtestTrackerBinarySensorDescription(
         key="healthy",
         icon="mdi:heart-pulse",

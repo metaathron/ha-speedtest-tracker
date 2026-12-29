@@ -45,6 +45,13 @@ def _download(hass: HomeAssistant, entry: MockConfigEntry) -> str:
     return hass.states.get(entity_id).state
 
 
+def _running(hass: HomeAssistant, entry: MockConfigEntry) -> str:
+    entity_id = er.async_get(hass).async_get_entity_id(
+        "binary_sensor", DOMAIN, f"{entry.entry_id}_running"
+    )
+    return hass.states.get(entity_id).state
+
+
 async def _wait(hass: HomeAssistant, seconds: int) -> None:
     async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=seconds))
     await hass.async_block_till_done()
@@ -61,6 +68,7 @@ async def test_values_stay_during_a_test(
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
     assert _download(hass, entry) == "500.0"
+    assert _running(hass, entry) == "off"
 
     _mock_in_progress(aioclient_mock, status)
     button = er.async_get(hass).async_get_entity_id(
@@ -71,11 +79,13 @@ async def test_values_stay_during_a_test(
     )
     await hass.async_block_till_done()
     assert _download(hass, entry) == "500.0"
+    assert _running(hass, entry) == "on"
 
     aioclient_mock.clear_requests()
     _mock_api(aioclient_mock)
     await _wait(hass, 25)
     assert _download(hass, entry) == "500.0"
+    assert _running(hass, entry) == "off"
     assert entry.runtime_data.data["meta"] == {"currently_running": False}
     assert await hass.config_entries.async_unload(entry.entry_id)
 
@@ -91,9 +101,11 @@ async def test_start_during_a_test(
     assert await hass.config_entries.async_setup(entry.entry_id)
     await hass.async_block_till_done()
     assert _download(hass, entry) == "unknown"
+    assert _running(hass, entry) == "on"
 
     aioclient_mock.clear_requests()
     _mock_api(aioclient_mock)
     await _wait(hass, 11)
     assert _download(hass, entry) == "500.0"
+    assert _running(hass, entry) == "off"
     assert await hass.config_entries.async_unload(entry.entry_id)

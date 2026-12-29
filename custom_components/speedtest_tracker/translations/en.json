@@ -126,6 +126,7 @@
       "run_test": {"name": "Run test"}
     },
     "binary_sensor": {
+      "running": {"name": "Test running"},
       "healthy": {"name": "Healthy"},
       "scheduled": {"name": "Scheduled"}
     }

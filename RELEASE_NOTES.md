@@ -2,6 +2,7 @@
 
 ### Added
 
+- Binary sensor **Test running**. It notices tests started by the button right away and scheduled tests only if Home Assistant polls during them.
 - Long-term statistics. Home Assistant now keeps the history of speeds, ping, latency, jitter and packet loss even after it deletes detailed history. They start with this version, older values are not added.
 
 ## v1.5.1

@@ -126,6 +126,7 @@
       "run_test": {"name": "Spustit test"}
     },
     "binary_sensor": {
+      "running": {"name": "Probíhá test"},
       "healthy": {"name": "V pořádku"},
       "scheduled": {"name": "Naplánováno"}
     }

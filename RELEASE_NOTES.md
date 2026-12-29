@@ -8,6 +8,7 @@
 
 - **Reconfigure** ignored a changed timeout and **Verify SSL** once the options had been saved.
 - Time zone files are no longer read in the event loop.
+- The sensors no longer lose their values while a test is waiting or being prepared.
 
 ## v1.4.0
 

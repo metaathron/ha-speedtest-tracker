@@ -24,6 +24,7 @@ from .const import (
     CONF_SCAN_INTERVAL,
     CONF_TIMEOUT,
     CONF_VERIFY_SSL,
+    IN_PROGRESS_STATUSES,
     RUNNING_RETRY_SECONDS,
 )
 
@@ -84,8 +85,11 @@ class SpeedtestTrackerCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         latest_data = latest_payload.get("data", {})
         status = latest_data.get("status")
 
-        if status == "running" and self.data:
+        in_progress = status in IN_PROGRESS_STATUSES
+        if in_progress:
             self._schedule_running_retry()
+
+        if in_progress and self.data:
             new_data = dict(self.data)
             new_data["meta"] = {
                 **new_data.get("meta", {}),
@@ -97,7 +101,7 @@ class SpeedtestTrackerCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         return {
             "latest": latest_data,
             "stats": stats_payload.get("data", {}),
-            "meta": {"currently_running": False},
+            "meta": {"currently_running": in_progress},
         }
 
     async def _async_update_data(self) -> dict[str, Any]:

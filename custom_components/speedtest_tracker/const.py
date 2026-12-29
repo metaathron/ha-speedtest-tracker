@@ -20,6 +20,8 @@ RESULT_TIMEZONE_UTC = "UTC"
 RESULT_TIMEZONE_LOCAL = "local"
 DEFAULT_RESULT_TIMEZONE = RESULT_TIMEZONE_UTC
 RUNNING_RETRY_SECONDS = 10
+# States of a result that has no values yet.
+IN_PROGRESS_STATUSES = {"waiting", "started", "checking", "benchmarking", "running"}
 
 LATEST_PATH = "/api/v1/results/latest"
 STATS_PATH = "/api/v1/stats"

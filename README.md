@@ -136,7 +136,7 @@ Integration combines polling and webhook updates:
 
 ### Polling
 - Runs at configured scan interval  
-- If test status is `running`:
+- If a test is in progress (`waiting`, `started`, `checking`, `benchmarking` or `running`):
   - values are **not overwritten**
   - retry is scheduled after **10 seconds**
   - retries continue until test completes  

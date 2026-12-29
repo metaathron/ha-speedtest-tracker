@@ -1,3 +1,9 @@
+## v1.5.1
+
+### Changed
+
+- The declared minimum is Home Assistant 2025.8, which the options dialog has already needed.
+
 ## v1.5.0
 
 ### Breaking change

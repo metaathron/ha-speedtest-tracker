@@ -3,7 +3,7 @@
   "hide_default_branch": true,
   "content_in_root": false,
   "render_readme": true,
-  "homeassistant": "2025.1.0",
+  "homeassistant": "2025.8.0",
   "zip_release": true,
   "filename": "speedtest_tracker.zip"
 }

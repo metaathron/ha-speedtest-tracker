@@ -243,6 +243,12 @@ class SpeedtestTrackerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         CONF_WEBHOOK_ID: merged[CONF_WEBHOOK_ID],
                         CONF_LOCAL_ONLY: merged[CONF_LOCAL_ONLY],
                     },
+                    # Options win over data, so an older copy must not stay there.
+                    options={
+                        key: value
+                        for key, value in entry.options.items()
+                        if key not in (CONF_TIMEOUT, CONF_VERIFY_SSL)
+                    },
                 )
                 await self.hass.config_entries.async_reload(entry.entry_id)
                 return self.async_abort(reason="reconfigure_successful")
@@ -385,7 +391,7 @@ class SpeedtestTrackerOptionsFlow(config_entries.OptionsFlowWithReload):
 
         if user_input is not None:
             result_timezone = user_input[CONF_RESULT_TIMEZONE].strip()
-            if dt_util.get_time_zone(result_timezone) is None:
+            if await dt_util.async_get_time_zone(result_timezone) is None:
                 errors["base"] = "invalid_timezone"
             else:
                 return self.async_create_entry(

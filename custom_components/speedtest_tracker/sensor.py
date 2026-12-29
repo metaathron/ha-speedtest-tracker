@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, tzinfo
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.components.sensor import (
@@ -20,7 +20,6 @@ from homeassistant.util import dt as dt_util
 
 from .const import (
     ATTR_BYTES_PER_SECOND,
-    ATTR_WEBHOOK_URL,
     CONF_RESULT_TIMEZONE,
     DEFAULT_RESULT_TIMEZONE,
     RESULT_TIMEZONE_LOCAL,
@@ -184,7 +183,6 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         attr_fn=lambda data, entry: {
             "service": _dig(data, "latest", "service"),
             "scheduled": _dig(data, "latest", "scheduled"),
-            ATTR_WEBHOOK_URL: f"/api/webhook/{entry.data.get('webhook_id')}",
         },
     ),
     SpeedtestTrackerSensorDescription(
@@ -297,14 +295,26 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
 )
 
 
+async def _async_get_result_timezone(entry: ConfigEntry) -> tzinfo | None:
+    """Return the time zone of the server, None for the one of Home Assistant."""
+    name = entry.options.get(
+        CONF_RESULT_TIMEZONE,
+        entry.data.get(CONF_RESULT_TIMEZONE, DEFAULT_RESULT_TIMEZONE),
+    )
+    if name == RESULT_TIMEZONE_LOCAL:
+        return None
+    return await dt_util.async_get_time_zone(name) or dt_util.UTC
+
+
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: SpeedtestTrackerConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     coordinator = entry.runtime_data
+    result_timezone = await _async_get_result_timezone(entry)
     entities: list[SensorEntity] = [
-        SpeedtestTrackerSensor(coordinator, entry, description)
+        SpeedtestTrackerSensor(coordinator, entry, description, result_timezone)
         for description in (*CURRENT_SENSORS, *STAT_SENSORS)
     ]
     async_add_entities(entities)
@@ -320,8 +330,10 @@ class SpeedtestTrackerSensor(SpeedtestTrackerCoordinatorEntity, SensorEntity):
         coordinator,
         entry: ConfigEntry,
         description: SpeedtestTrackerSensorDescription,
+        result_timezone: tzinfo | None,
     ) -> None:
         super().__init__(coordinator, entry, description.stats_device)
+        self._result_timezone = result_timezone
         self.entity_description = description
         self._attr_unique_id = f"{entry.entry_id}_{description.key}"
         self._attr_has_entity_name = True
@@ -337,25 +349,13 @@ class SpeedtestTrackerSensor(SpeedtestTrackerCoordinatorEntity, SensorEntity):
                 naive_dt = datetime.strptime(value, "%Y-%m-%d %H:%M:%S")
             except ValueError:
                 return None
-            tz_name = self._entry.options.get(
-                CONF_RESULT_TIMEZONE,
-                self._entry.data.get(CONF_RESULT_TIMEZONE, DEFAULT_RESULT_TIMEZONE),
+            return naive_dt.replace(
+                tzinfo=self._result_timezone or dt_util.get_default_time_zone()
             )
-            if tz_name == RESULT_TIMEZONE_LOCAL:
-                tz_name = self.hass.config.time_zone
-            tz = dt_util.get_time_zone(tz_name) or dt_util.UTC
-            return naive_dt.replace(tzinfo=tz)
         return self.entity_description.value_fn(self.coordinator.data)
 
     @property
     def extra_state_attributes(self):
-        if self.entity_description.key == "status":
-            attrs = (
-                self.entity_description.attr_fn(self.coordinator.data, self._entry)
-                or {}
-            )
-            attrs["webhook_id"] = self._entry.data.get("webhook_id")
-            return attrs
         if self.entity_description.attr_fn is None:
             return None
         attrs = self.entity_description.attr_fn(self.coordinator.data, self._entry)

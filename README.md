@@ -177,13 +177,11 @@ With this option on, webhook calls from outside your local network are ignored. 
 
 ### Finding the webhook URL
 
-After adding the integration:
+1. Open **Settings → Devices & Services → Speedtest Tracker**
+2. Open the menu of the entry and choose **Reconfigure**
+3. Copy the **Webhook ID** and close the dialog without saving
 
-1. Open the **Speedtest Tracker integration** in Home Assistant  
-2. Find the **status sensor**
-3. In attributes, locate:
-   - `webhook_id`
-   - `webhook_url`
+The ID is not shown anywhere else, because every user of Home Assistant can read the attributes of entities.
 
 Webhook endpoint format:
 ```

@@ -1,3 +1,14 @@
+## v1.5.0
+
+### Breaking change
+
+- The **Status** sensor no longer has the attributes `webhook_id` and `webhook_url`, because every user of Home Assistant could read them there. The webhook ID is in the **Reconfigure** dialog. The webhook itself keeps working.
+
+### Fixes
+
+- **Reconfigure** ignored a changed timeout and **Verify SSL** once the options had been saved.
+- Time zone files are no longer read in the event loop.
+
 ## v1.4.0
 
 ### New

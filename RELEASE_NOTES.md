@@ -1,3 +1,9 @@
+## v1.6.0
+
+### Added
+
+- Long-term statistics. Home Assistant now keeps the history of speeds, ping, latency, jitter and packet loss even after it deletes detailed history. They start with this version, older values are not added.
+
 ## v1.5.1
 
 ### Changed

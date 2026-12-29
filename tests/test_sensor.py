@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from unittest.mock import patch
 
+from homeassistant.components.sensor import SensorStateClass
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 import pytest
@@ -14,6 +15,7 @@ from custom_components.speedtest_tracker.const import (
     CONF_WEBHOOK_ID,
     DOMAIN,
 )
+from custom_components.speedtest_tracker.sensor import CURRENT_SENSORS, STAT_SENSORS
 
 from .test_init import BASE_URL, ENTRY_DATA, _mock_api
 
@@ -70,3 +72,11 @@ async def test_webhook_id_is_not_in_the_states(
     attributes = hass.states.get(entity_id).attributes
     assert attributes["service"] == "ookla"
     assert attributes["scheduled"] is False
+
+
+def test_measured_values_have_statistics() -> None:
+    """Home Assistant keeps the long-term history only of sensors with a state class."""
+    texts = {"server", "status", "last_test_time", "result_url"}
+    for description in (*CURRENT_SENSORS, *STAT_SENSORS):
+        expected = None if description.key in texts else SensorStateClass.MEASUREMENT
+        assert description.state_class is expected, description.key

@@ -81,6 +81,7 @@ Refer to the [Speedtest Tracker documentation](https://docs.speedtest-tracker.de
 - Packet loss tracking
 - Server information (name, location, country, ISP)
 - Historical statistics (avg/min/max)
+- Long-term statistics in Home Assistant
 - Manual test execution (button)
 - Smart polling with retry logic
 - Webhook support for instant updates

@@ -11,6 +11,7 @@ from homeassistant.components.sensor import (
     SensorDeviceClass,
     SensorEntity,
     SensorEntityDescription,
+    SensorStateClass,
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import PERCENTAGE, UnitOfDataRate, UnitOfTime
@@ -52,6 +53,7 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         key="download",
         icon="mdi:download-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: (
             round((_dig(data, "latest", "download_bits") or 0) / 1_000_000, 2)
             if _dig(data, "latest", "download_bits") is not None
@@ -65,6 +67,7 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         key="upload",
         icon="mdi:upload-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: (
             round((_dig(data, "latest", "upload_bits") or 0) / 1_000_000, 2)
             if _dig(data, "latest", "upload_bits") is not None
@@ -78,24 +81,28 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         key="ping",
         icon="mdi:timer-outline",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: _dig(data, "latest", "ping"),
     ),
     SpeedtestTrackerSensorDescription(
         key="packet_loss",
         icon="mdi:percent-outline",
         native_unit_of_measurement=PERCENTAGE,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: _dig(data, "latest", "data", "packetLoss"),
     ),
     SpeedtestTrackerSensorDescription(
         key="ping_jitter",
         icon="mdi:waves-arrow-right",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: _dig(data, "latest", "data", "ping", "jitter"),
     ),
     SpeedtestTrackerSensorDescription(
         key="download_latency_low",
         icon="mdi:download",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: _dig(
             data, "latest", "data", "download", "latency", "low"
         ),
@@ -104,6 +111,7 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         key="download_latency_iqm",
         icon="mdi:download",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: _dig(
             data, "latest", "data", "download", "latency", "iqm"
         ),
@@ -112,6 +120,7 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         key="download_latency_high",
         icon="mdi:download",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: _dig(
             data, "latest", "data", "download", "latency", "high"
         ),
@@ -120,6 +129,7 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         key="download_jitter",
         icon="mdi:download",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: _dig(
             data, "latest", "data", "download", "latency", "jitter"
         ),
@@ -128,24 +138,28 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         key="upload_latency_low",
         icon="mdi:upload",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: _dig(data, "latest", "data", "upload", "latency", "low"),
     ),
     SpeedtestTrackerSensorDescription(
         key="upload_latency_iqm",
         icon="mdi:upload",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: _dig(data, "latest", "data", "upload", "latency", "iqm"),
     ),
     SpeedtestTrackerSensorDescription(
         key="upload_latency_high",
         icon="mdi:upload",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: _dig(data, "latest", "data", "upload", "latency", "high"),
     ),
     SpeedtestTrackerSensorDescription(
         key="upload_jitter",
         icon="mdi:upload",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: _dig(
             data, "latest", "data", "upload", "latency", "jitter"
         ),
@@ -154,12 +168,14 @@ CURRENT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         key="download_elapsed",
         icon="mdi:clock-outline",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: _dig(data, "latest", "data", "download", "elapsed"),
     ),
     SpeedtestTrackerSensorDescription(
         key="upload_elapsed",
         icon="mdi:clock-outline",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: _dig(data, "latest", "data", "upload", "elapsed"),
     ),
     SpeedtestTrackerSensorDescription(
@@ -203,6 +219,7 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         key="ping_avg",
         icon="mdi:timer-outline",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: _dig(data, "stats", "ping", "avg"),
         stats_device=True,
     ),
@@ -210,6 +227,7 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         key="ping_min",
         icon="mdi:timer-outline",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: _dig(data, "stats", "ping", "min"),
         stats_device=True,
     ),
@@ -217,6 +235,7 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         key="ping_max",
         icon="mdi:timer-outline",
         native_unit_of_measurement=UnitOfTime.MILLISECONDS,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: _dig(data, "stats", "ping", "max"),
         stats_device=True,
     ),
@@ -224,6 +243,7 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         key="download_avg",
         icon="mdi:download-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: (
             round((_dig(data, "stats", "download", "avg_bits") or 0) / 1_000_000, 2)
             if _dig(data, "stats", "download", "avg_bits") is not None
@@ -235,6 +255,7 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         key="download_min",
         icon="mdi:download-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: (
             round((_dig(data, "stats", "download", "min_bits") or 0) / 1_000_000, 2)
             if _dig(data, "stats", "download", "min_bits") is not None
@@ -246,6 +267,7 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         key="download_max",
         icon="mdi:download-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: (
             round((_dig(data, "stats", "download", "max_bits") or 0) / 1_000_000, 2)
             if _dig(data, "stats", "download", "max_bits") is not None
@@ -257,6 +279,7 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         key="upload_avg",
         icon="mdi:upload-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: (
             round((_dig(data, "stats", "upload", "avg_bits") or 0) / 1_000_000, 2)
             if _dig(data, "stats", "upload", "avg_bits") is not None
@@ -268,6 +291,7 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         key="upload_min",
         icon="mdi:upload-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: (
             round((_dig(data, "stats", "upload", "min_bits") or 0) / 1_000_000, 2)
             if _dig(data, "stats", "upload", "min_bits") is not None
@@ -279,6 +303,7 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
         key="upload_max",
         icon="mdi:upload-network",
         native_unit_of_measurement=UnitOfDataRate.MEGABITS_PER_SECOND,
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: (
             round((_dig(data, "stats", "upload", "max_bits") or 0) / 1_000_000, 2)
             if _dig(data, "stats", "upload", "max_bits") is not None
@@ -289,6 +314,8 @@ STAT_SENSORS: tuple[SpeedtestTrackerSensorDescription, ...] = (
     SpeedtestTrackerSensorDescription(
         key="total_results",
         icon="mdi:counter",
+        # Not a total, because the server can delete old results.
+        state_class=SensorStateClass.MEASUREMENT,
         value_fn=lambda data: _dig(data, "stats", "total_results"),
         stats_device=True,
     ),

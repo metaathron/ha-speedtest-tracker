@@ -18,5 +18,5 @@
     "custom_components.speedtest_tracker"
   ],
   "requirements": [],
-  "version": "1.5.1"
+  "version": "1.6.0"
 }
